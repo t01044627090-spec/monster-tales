@@ -30,18 +30,45 @@ html,body{margin:0;height:100%;background:#1a1220;overflow:hidden;touch-action:n
 <body>
 <canvas id="c" tabindex="-1"></canvas>
 <div id="load"><h1>몬스터 테일즈</h1><div class="bar"><i id="fill"></i></div><div id="msg">게임을 불러오는 중… 처음 한 번은 조금 걸려요</div></div>
-<script src="Build/WebGL.loader.js"></script>
 <script>
-{
+// 12-08: 업데이트 직후 옛 파일과 새 파일이 섞여 "Maximum call stack"으로 안 켜지던 문제 방지.
+// Build 파일 4개의 서버 버전(ETag/수정 시각)을 캐시 없이 확인해 주소 뒤에 ?v= 로 붙임 → 새 빌드면 무조건 새 파일만 받음.
+// 그래도 실패하면 게임 파일 캐시만 비우고 한 번 다시 불러옴(저장 데이터는 건드리지 않음).
+(async () => {
   const canvas = document.getElementById('c'), fill = document.getElementById('fill'), load = document.getElementById('load'), msg = document.getElementById('msg');
-  createUnityInstance(canvas, {
-    dataUrl: 'Build/WebGL.data.unityweb', frameworkUrl: 'Build/WebGL.framework.js.unityweb', codeUrl: 'Build/WebGL.wasm.unityweb',
-    streamingAssetsUrl: 'StreamingAssets', companyName: 'MonsterRPG', productName: 'MonsterTales', productVersion: '0.2.0',
-    devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
-  }, p => { fill.style.width = Math.round(p * 100) + '%'; })
-  .then(() => { load.style.opacity = 0; setTimeout(() => load.remove(), 450); })
-  .catch(e => { msg.textContent = '불러오기에 실패했어요: ' + (e && e.message || e); });
-}
+  const files = ['WebGL.loader.js', 'WebGL.framework.js.unityweb', 'WebGL.data.unityweb', 'WebGL.wasm.unityweb'];
+  let v = '';
+  try {
+    const tags = await Promise.all(files.map(f => fetch('Build/' + f, { method: 'HEAD', cache: 'no-store' })
+      .then(r => (r.headers.get('etag') || '') + (r.headers.get('last-modified') || '') + (r.headers.get('content-length') || ''))));
+    let h = 0; for (const c of tags.join('|')) h = (h * 31 + c.charCodeAt(0)) | 0;
+    v = (h >>> 0).toString(36);
+  } catch (e) { v = String(Date.now()); }
+  const q = '?v=' + v;
+  const fail = e => {
+    const text = (e && e.message || String(e));
+    if (!sessionStorage.getItem('mt_retry')) {
+      sessionStorage.setItem('mt_retry', '1'); msg.textContent = '새 버전으로 다시 불러오는 중…';
+      const clear = window.caches ? caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))) : Promise.resolve();
+      clear.catch(() => {}).then(() => location.reload());
+      return;
+    }
+    sessionStorage.removeItem('mt_retry');
+    msg.textContent = '불러오기에 실패했어요. 탭을 닫았다가 잠시 뒤 다시 열어 주세요. (' + text.slice(0, 120) + ')';
+  };
+  const s = document.createElement('script'); s.src = 'Build/WebGL.loader.js' + q;
+  s.onerror = () => fail('loader');
+  s.onload = () => {
+    createUnityInstance(canvas, {
+      dataUrl: 'Build/WebGL.data.unityweb' + q, frameworkUrl: 'Build/WebGL.framework.js.unityweb' + q, codeUrl: 'Build/WebGL.wasm.unityweb' + q,
+      streamingAssetsUrl: 'StreamingAssets', companyName: 'MonsterRPG', productName: 'MonsterTales', productVersion: '0.2.0',
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
+    }, p => { fill.style.width = Math.round(p * 100) + '%'; })
+    .then(() => { sessionStorage.removeItem('mt_retry'); load.style.opacity = 0; setTimeout(() => load.remove(), 450); })
+    .catch(fail);
+  };
+  document.body.appendChild(s);
+})();
 </script>
 </body>
 </html>
