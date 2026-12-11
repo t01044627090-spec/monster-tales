@@ -1,0 +1,14 @@
+{
+ "items": [
+  {
+   "id": "gift_20261212_select6",
+   "kind": "event",
+   "title": "신규 6성 출시 기념 선물",
+   "body": "새로운 6성 여섯 마리가 찾아왔어요! 6성 선택권으로 원하는 6성을 데려가세요. (모험 › 시련의 탑에서 사용)",
+   "startUtc": "2026-12-11T15:00:00Z",
+   "endUtc": "",
+   "expireDays": 30,
+   "rewards": [ { "type": "ticket", "id": "ticket_select6", "amount": 1 } ]
+  }
+ ]
+}
