@@ -31,6 +31,22 @@
      "amount": 900
     }
    ]
+  },
+  {
+   "id": "gift_202612122_ticket",
+   "kind": "event",
+   "title": "6성 전용무기 선택권 선물",
+   "body": "개발자가 직접 모험가님께 6성 전용무기 선택권을 드려요! 몬스터를 더 강하게",
+   "startUtc": "2026-12-12T07:00:00Z",
+   "endUtc": "",
+   "expireDays": 30,
+   "rewards": [
+    {
+     "type": "ticket",
+     "id": "ticket_selectEx6",
+     "amount": 1
+    }
+   ]
   }
  ]
 }
