@@ -8,7 +8,29 @@
    "startUtc": "2026-12-11T15:00:00Z",
    "endUtc": "",
    "expireDays": 30,
-   "rewards": [ { "type": "ticket", "id": "ticket_select6", "amount": 1 } ]
+   "rewards": [
+    {
+     "type": "ticket",
+     "id": "ticket_select6",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "gift_20261212_gems900",
+   "kind": "event",
+   "title": "보석 900개 선물",
+   "body": "모험가님께 보석 900개를 드려요! 소환에서 6성 하나 데려가세요.",
+   "startUtc": "2026-12-12T07:00:00Z",
+   "endUtc": "",
+   "expireDays": 30,
+   "rewards": [
+    {
+     "type": "gems",
+     "id": "gems",
+     "amount": 900
+    }
+   ]
   }
  ]
 }
