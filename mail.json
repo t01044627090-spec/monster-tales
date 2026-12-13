@@ -47,6 +47,22 @@
      "amount": 1
     }
    ]
+  },
+  {
+   "id": "gift_20261213_gems500",
+   "kind": "event",
+   "title": "600보석 선물",
+   "body": "주말이 지나가기 전에 뽑기 한번!",
+   "startUtc": "2026-12-12T07:00:00Z",
+   "endUtc": "",
+   "expireDays": 7,
+   "rewards": [
+    {
+     "type": "gems",
+     "id": "gems",
+     "amount": 500
+    }
+   ]
   }
  ]
 }
