@@ -63,6 +63,22 @@
      "amount": 500
     }
    ]
+  },
+  {
+   "id": "gift_20261220_beta_gems1500",
+   "kind": "event",
+   "title": "베타테스터 모집중",
+   "body": "몬스터 테일즈 베타테스터를 모집하고 있어요! 감사의 마음으로 보석 1500개를 드려요.",
+   "startUtc": "2026-12-19T17:00:00Z",
+   "endUtc": "",
+   "expireDays": 36500,
+   "rewards": [
+    {
+     "type": "gems",
+     "id": "gems",
+     "amount": 1500
+    }
+   ]
   }
  ]
 }
