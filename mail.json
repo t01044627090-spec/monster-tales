@@ -79,6 +79,25 @@
      "amount": 1500
     }
    ]
+  },
+  {
+   "id": "gift_20261224_gems2000",
+   "kind": "event",
+   "title": "운영자 선물",
+   "body": "모험가님께 보석 2000개를 드려요! 즐거운 모험 되세요.",
+   "startUtc": "2026-12-24T00:00:00Z",
+   "endUtc": "",
+   "expireDays": 30,
+   "to": [
+    "ddu131"
+   ],
+   "rewards": [
+    {
+     "type": "gems",
+     "id": "gems",
+     "amount": 2000
+    }
+   ]
   }
  ]
 }
