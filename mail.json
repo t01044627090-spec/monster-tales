@@ -98,6 +98,25 @@
      "amount": 2000
     }
    ]
+  },
+  {
+   "id": "gift_20261227_restore_gems6000",
+   "kind": "event",
+   "title": "운영자 보상",
+   "body": "진행 데이터 문제로 불편을 드려 죄송해요. 보상으로 보석 6000개를 드려요.",
+   "startUtc": "2026-12-27T00:00:00Z",
+   "endUtc": "",
+   "expireDays": 30,
+   "to": [
+    "ddu131"
+   ],
+   "rewards": [
+    {
+     "type": "gems",
+     "id": "gems",
+     "amount": 6000
+    }
+   ]
   }
  ]
 }
